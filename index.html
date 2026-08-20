@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shrawani! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d0d11, #2a081a, #0d0d11);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.2rem;
+            color: #ff6b8b;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 107, 139, 0.5);
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #dddddd;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        /* Puzzle & Quiz Styles */
+        .option-btn {
+            display: block;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 107, 139, 0.3);
+            border-color: #ff6b8b;
+        }
+
+        /* Funny Moving Button */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        #noBtn {
+            position: relative;
+            transition: 0.1s ease;
+        }
+
+        /* Floating Background Hearts */
+        .heart {
+            position: fixed;
+            color: rgba(255, 107, 139, 0.3);
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+            bottom: -20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: #ff9a9e;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ff6b8b;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="sec1" class="section active">
+            <h1>Hey Shrawani! ✨</h1>
+            <p>Aaj kisi special ladki ka birthday hai... 😜<br>Aage badhne se pehle verify karo ki tum asli Shrawani ho ya koi imposter!</p>
+            <button class="btn" onclick="nextSec('sec2')">Let's Verify 🕵️‍♀️</button>
+        </div>
+
+        <div id="sec2" class="section">
+            <h1>Question #1 🧐</h1>
+            <p>Duniya ki sabse zyada cute, thodi si pagal, aur hamesha sahi hone ka daawa karne wali ladki kaun hai?</p>
+            <button class="option-btn" onclick="nextSec('sec3')">A) pagal Shrawani 👑</button>
+            <button class="option-btn" onclick="alert('Galat jawab! Phir se try karo 😜')">B) Rujul (Wrong answer!)</button>
+            <button class="option-btn" onclick="nextSec('sec3')">C) Jo abhi ye screen dekh rahi hai ❤️</button>
+        </div>
+
+        <div id="sec3" class="section">
+            <h1>Mini Secret Puzzle 🧩</h1>
+            <p>Ek Chhota sa Password Solve Karo:<br><b>"Mera favourite person kaun hai?"</b></p>
+            <input type="text" id="puzzleInput" placeholder="Enter Name Here...">
+            <br>
+            <button class="btn" onclick="checkPuzzle()">Unlock Secret 🔓</button>
+            <p class="hint-text">(Hint: Tumhara naam hi hai buddhu! 'Shrawani' likho 😉)</p>
+        </div>
+
+        <div id="sec4" class="section">
+            <h1>Important Question! 💖</h1>
+            <p>Kya tum maanti ho ki tum mujhe roz  pareshan karti ho, par phir bhi main tumse sabse zyada pyar karta hu?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextSec('sec5')">Haan, Main Maanti Hu 🥰</button>
+                <button class="btn" id="noBtn" onmouseover="moveNoBtn()" onclick="moveNoBtn()">Nahi 😜</button>
+            </div>
+        </div>
+
+        <div id="sec5" class="section">
+            <h1>Happy Birthday Shrawani! 🎉🎂</h1>
+            <p>
+                Tum meri life ki wo khushi ho jiske aane se sab kuch pehle se bohot jyada khoobsurat ho gaya hai. 
+                Tumhari smile, tumhari pagal-panti, aur tumhara gussa... mujhe sab pasand hai! 
+            </p>
+            <p>
+                May your day be filled with lots of love, chocolates, and zero annoyance from my side (aaj ke liye bas 😉).
+            </p>
+            <h2 style="font-family: 'Sacramento', cursive; color: #ff6b8b; font-size: 2.5rem; margin-top: 15px;">
+                I Love You So Much! ❤️
+            </h2>
+            <button class="btn" style="margin-top:20px;" onclick="location.reload()">Replay Magic 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Section Navigation
+        function nextSec(secId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+        }
+
+        // Puzzle Logic
+        function checkPuzzle() {
+            let input = document.getElementById('puzzleInput').value.trim().toLowerCase();
+            if(input === "shrawani") {
+                nextSec('sec4');
+            } else {
+                alert("Wrong password! Hint padho dhang se 😜");
+            }
+        }
+
+        // Funny Moving Button Logic
+        function moveNoBtn() {
+            let btn = document.getElementById('noBtn');
+            let x = Math.random() * (window.innerWidth - 150) - (window.innerWidth / 2 - 75);
+            let y = Math.random() * (window.innerHeight - 150) - (window.innerHeight / 2 - 75);
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Background Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+  </html>
